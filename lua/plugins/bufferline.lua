@@ -64,8 +64,8 @@ return {
       end
     end
 
-    vim.keymap.set('n', '<Tab>', ':BufferLineCycleNext<CR>', { silent = true })
-    vim.keymap.set('n', '<S-Tab>', ':BufferLineCyclePrev<CR>', { silent = true })
+    vim.keymap.set('n', '<Tab>', '>>', { silent = true })
+    vim.keymap.set('n', '<S-Tab>', '<<', { silent = true })
 
     for i = 1, 9 do
       vim.keymap.set('n', '<leader>' .. i, function()
