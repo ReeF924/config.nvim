@@ -425,12 +425,36 @@ return {
     dap.configurations.rust = dap.configurations.cpp
 
     -- Python debug configurations
+    -- Remembers the last manually picked file for the current nvim session
+    local python_last_program = nil
+
+    local function python_pick_program()
+      local path = vim.fn.input('Path to Python file: ', python_last_program or '', 'file')
+      if path == '' then
+        path = python_last_program
+      end
+      if not path or path == '' then
+        vim.notify('No file selected', vim.log.levels.WARN)
+        return dap.ABORT
+      end
+      python_last_program = path
+      return vim.fn.fnamemodify(path, ':p')
+    end
+
     dap.configurations.python = {
       {
         type = 'debugpy',
         request = 'launch',
         name = 'Launch File',
         program = '${file}',
+        cwd = '${workspaceFolder}',
+        justMyCode = false,
+      },
+      {
+        type = 'debugpy',
+        request = 'launch',
+        name = 'Launch File (Choose Path)',
+        program = python_pick_program,
         cwd = '${workspaceFolder}',
         justMyCode = false,
       },
